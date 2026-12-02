@@ -1875,6 +1875,27 @@ renderGoal(); renderBMI(); renderFreeze(); renderMenu(); renderBudget(); renderG
 #tabMenu button:active{transform:scale(.97)}
 #themeBtn{bottom:calc(92px + env(safe-area-inset-bottom))!important}
 </style>
+ <style>
+/* ===== ДОПОЛНЕНИЕ 8 v2: контрастные кнопка темы и меню ===== */
+#themeBtn{
+  width:44px;height:44px;border-radius:50%;
+  font-size:20px;line-height:1;padding:0;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(160,160,160,.45);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  border:1.5px solid rgba(255,255,255,.6);
+  box-shadow:0 2px 10px rgba(0,0,0,.4);
+  z-index:9999!important;
+}
+body:not(.dark) #themeBtn{
+  background:rgba(255,255,255,.8);
+  border-color:rgba(0,0,0,.2);
+}
+#tabMenu button{background:#ffffff}
+body.dark #tabMenu button{background:#39404a;color:#f2f2f2}
+body.dark #tabMenu button.act{background:var(--accent);color:#fff}
+</style>
+
 <script>
 // ===== ДОПОЛНЕНИЕ 9: плавающее меню вкладок =====
 (function(){
@@ -1964,6 +1985,22 @@ renderGoal(); renderBMI(); renderFreeze(); renderMenu(); renderBudget(); renderG
   window.renderDashboard();
 })();
 </script>
-
+<style>
+/* ===== ДОПОЛНЕНИЕ 11: принудительные размеры кнопки темы ===== */
+#themeBtn{
+  width:44px!important;height:44px!important;
+  border-radius:50%!important;
+  font-size:20px!important;line-height:1!important;padding:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  background:rgba(160,160,160,.45)!important;
+  border:1.5px solid rgba(255,255,255,.6)!important;
+  box-shadow:0 2px 10px rgba(0,0,0,.4)!important;
+  z-index:9999!important;
+}
+body:not(.dark) #themeBtn{
+  background:rgba(255,255,255,.8)!important;
+  border-color:rgba(0,0,0,.2)!important;
+}
+</style>
 </body>
 </html>
