@@ -1846,30 +1846,67 @@ renderGoal(); renderBMI(); renderFreeze(); renderMenu(); renderBudget(); renderG
 })();
 </script>
  <style>
-/* ===== ДОПОЛНЕНИЕ 7: аварийная раскладка для узкого экрана ===== */
+/* ===== ДОПОЛНЕНИЕ 7 v2: всплывающее меню вместо нижней панели ===== */
 @media(max-width:700px){
+  .tabs{display:none!important}
   #modalStats{display:none!important}
-  .tabs{position:fixed!important;top:auto!important;bottom:0!important;
-    left:0!important;right:0!important;margin:0!important;border-radius:0!important;
-    padding:6px 4px calc(6px + env(safe-area-inset-bottom))!important;
-    background:var(--card);box-shadow:0 -3px 16px rgba(0,0,0,.12);z-index:90!important}
-  .tab{flex:1 1 0!important;display:flex!important;flex-direction:column!important;
-    align-items:center!important;gap:2px;font-size:11px!important;padding:6px 2px!important;white-space:nowrap}
-  body{padding-bottom:96px!important}
+  body{padding-bottom:12px!important}
 }
-</style>
- <style>
-/* ===== ДОПОЛНЕНИЕ 8: аккуратная кнопка темы ===== */
-#themeBtn{
-  width:44px;height:44px;border-radius:50%;
-  font-size:22px;line-height:1;
-  display:flex;align-items:center;justify-content:center;
-  padding:0;border:none;
-  background:var(--card);box-shadow:0 2px 10px rgba(0,0,0,.18);
+#tabFab{
+  position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));
+  width:56px;height:56px;border-radius:50%;border:none;z-index:95;
+  font-size:26px;line-height:1;background:var(--accent);color:#fff;
+  box-shadow:0 4px 16px rgba(0,0,0,.25);cursor:pointer;
+  display:none;align-items:center;justify-content:center;transition:transform .2s;
 }
+@media(max-width:700px){#tabFab{display:flex}}
+#tabFab.open{transform:rotate(45deg)}
+#tabMenu{
+  position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));
+  z-index:94;display:none;flex-direction:column;gap:8px;min-width:180px;
+}
+#tabMenu.open{display:flex}
+#tabMenu button{
+  display:flex;align-items:center;gap:10px;padding:12px 16px;border:none;
+  border-radius:16px;background:var(--card);color:var(--text);font-size:15px;
+  box-shadow:0 3px 12px rgba(0,0,0,.2);cursor:pointer;text-align:left;
+}
+#tabMenu button.act{background:var(--accent);color:#fff}
+#tabMenu button:active{transform:scale(.97)}
+#themeBtn{bottom:calc(92px + env(safe-area-inset-bottom))!important}
 </style>
-
-
+<script>
+// ===== ДОПОЛНЕНИЕ 9: плавающее меню вкладок =====
+(function(){
+  const fab=document.createElement("button");
+  fab.id="tabFab";fab.innerHTML="＋";
+  const menu=document.createElement("div");menu.id="tabMenu";
+  function build(){
+    menu.innerHTML="";
+    const src=[].slice.call(document.querySelectorAll(".tabs .tab"));
+    src.forEach(function(t){
+      const b=document.createElement("button");
+      b.innerHTML=t.innerHTML;
+      b.onclick=function(){ t.click(); close(); };
+      menu.appendChild(b);
+    });
+    const cur=localStorage.getItem("kk_tab")||"overview";
+    src.forEach(function(t,i){
+      menu.children[i].className=(t.dataset.p===cur)?"act":"";
+    });
+  }
+  function open(){ build(); menu.classList.add("open"); fab.classList.add("open"); }
+  function close(){ menu.classList.remove("open"); fab.classList.remove("open"); }
+  fab.onclick=function(){ menu.classList.contains("open")?close():open(); };
+  document.addEventListener("click",function(e){
+    if(menu.classList.contains("open")&&!menu.contains(e.target)&&e.target!==fab)close();
+  });
+  (function wait(){
+    if(document.querySelector(".tabs .tab")){ document.body.appendChild(menu); document.body.appendChild(fab); }
+    else setTimeout(wait,300);
+  })();
+})();
+</script>
 <script>
 // Обновление виджетов главного экрана. Данные берутся из существующего дневника.
 (function(){
