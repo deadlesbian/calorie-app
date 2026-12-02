@@ -1696,6 +1696,30 @@ renderGoal(); renderBMI(); renderFreeze(); renderMenu(); renderBudget(); renderG
   };
 })();
 </script>
+<script>
+// ===== ДОПОЛНЕНИЕ 5: подробный отчёт об ошибках =====
+(function(){
+  function show(txt){
+    let b=document.getElementById("errBox");
+    if(!b){ b=document.createElement("div"); b.id="errBox";
+      b.style.cssText="background:#fdecea;border:1px solid #e57373;color:#b71c1c;padding:8px 12px;border-radius:8px;margin-bottom:10px;font-size:13px;z-index:60;position:relative;white-space:pre-wrap";
+      document.body.insertBefore(b,document.body.firstChild); }
+    b.innerHTML=txt;
+  }
+  window.addEventListener("error",function(e){
+    let msg="⚠️ "+(e.message||"Script error");
+    if(e.filename) msg+="\nИсточник: "+e.filename+" строка "+e.lineno;
+    if(e.error&&e.error.stack) msg+="\n"+String(e.error.stack).slice(0,600);
+    show(msg+" — пришлите этот текст Алисе");
+  });
+  window.addEventListener("unhandledrejection",function(e){
+    const r=e.reason;
+    let msg="⚠️ Асинхронная ошибка: "+(r&&r.message?r.message:r);
+    if(r&&r.stack) msg+="\n"+String(r.stack).slice(0,600);
+    show(msg+" — пришлите этот текст Алисе");
+  });
+})();
+</script>
 
 </body>
 <script>
